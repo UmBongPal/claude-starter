@@ -1,0 +1,331 @@
+{
+  "programs": [
+    {
+      "key": "claude",
+      "name": "Claude 데스크톱 앱",
+      "id": "Anthropic.Claude",
+      "url": "https://claude.com/download"
+    },
+    {
+      "key": "git",
+      "name": "Git",
+      "id": "Git.Git",
+      "url": "https://git-scm.com/download/win"
+    },
+    {
+      "key": "node",
+      "name": "Node.js LTS",
+      "id": "OpenJS.NodeJS.LTS",
+      "url": "https://nodejs.org/ko/download"
+    },
+    {
+      "key": "python",
+      "name": "Python 3.14",
+      "id": "Python.Python.3.14",
+      "url": "https://www.python.org/downloads/windows/"
+    }
+  ],
+  "skills": [
+    {
+      "name": "eli5",
+      "group": "처음 필수",
+      "source": "local",
+      "commit": null,
+      "license": "MIT (원작 Thariq Shihipar, anthropics/claude-plugins-community 06ec7b6 를 한국어 부르는 말만 더해 수정)"
+    },
+    {
+      "name": "grill-me",
+      "group": "처음 필수",
+      "source": "mattpocock/skills",
+      "commit": "5863806",
+      "license": "MIT"
+    },
+    {
+      "name": "grilling",
+      "group": "처음 필수",
+      "source": "mattpocock/skills",
+      "commit": "5863806",
+      "license": "MIT"
+    },
+    {
+      "name": "handoff",
+      "group": "처음 필수",
+      "source": "mattpocock/skills",
+      "commit": "5863806",
+      "license": "MIT"
+    },
+    {
+      "name": "teach",
+      "group": "처음 필수",
+      "source": "mattpocock/skills",
+      "commit": "5863806",
+      "license": "MIT"
+    },
+    {
+      "name": "skill-creator",
+      "group": "처음 필수",
+      "source": "anthropics/skills",
+      "commit": "e4bb5d9",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "find-skills",
+      "group": "처음 필수",
+      "source": "vercel-labs/skills",
+      "commit": "50894c1",
+      "license": "MIT"
+    },
+    {
+      "name": "doc-coauthoring",
+      "group": "문서와 발표",
+      "source": "anthropics/skills",
+      "commit": "e4bb5d9",
+      "license": "표기 없음 (Anthropic 공식 저장소)"
+    },
+    {
+      "name": "pptx-design-styles",
+      "group": "문서와 발표",
+      "source": "corazzon/pptx-design-styles",
+      "commit": "e9254b6",
+      "license": "MIT"
+    },
+    {
+      "name": "theme-factory",
+      "group": "문서와 발표",
+      "source": "anthropics/skills",
+      "commit": "e4bb5d9",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "design-styles",
+      "group": "문서와 발표",
+      "source": "local",
+      "commit": null,
+      "license": "자유롭게 써도 돼요(스타일 목록 출처: talhaxcodes 인스타그램 릴스 「Design Styles You Should Know」)"
+    },
+    {
+      "name": "frontend-design",
+      "group": "디자인",
+      "source": "anthropics/skills",
+      "commit": "e4bb5d9",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "canvas-design",
+      "group": "디자인",
+      "source": "anthropics/skills",
+      "commit": "e4bb5d9",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "algorithmic-art",
+      "group": "디자인",
+      "source": "anthropics/skills",
+      "commit": "e4bb5d9",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "animate",
+      "group": "움직임(애니메이션)",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3de",
+      "license": "MIT"
+    },
+    {
+      "name": "animation-vocabulary",
+      "group": "움직임(애니메이션)",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3de",
+      "license": "MIT"
+    },
+    {
+      "name": "review-animations",
+      "group": "움직임(애니메이션)",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3de",
+      "license": "MIT"
+    },
+    {
+      "name": "improve-animations",
+      "group": "움직임(애니메이션)",
+      "source": "emilkowalski/skills",
+      "commit": "64eb3de",
+      "license": "MIT"
+    },
+    {
+      "name": "gsap-core",
+      "group": "움직임(애니메이션)",
+      "source": "greensock/gsap-skills",
+      "commit": "aed9cfd",
+      "license": "MIT"
+    },
+    {
+      "name": "gsap-timeline",
+      "group": "움직임(애니메이션)",
+      "source": "greensock/gsap-skills",
+      "commit": "aed9cfd",
+      "license": "MIT"
+    },
+    {
+      "name": "gsap-performance",
+      "group": "움직임(애니메이션)",
+      "source": "greensock/gsap-skills",
+      "commit": "aed9cfd",
+      "license": "MIT"
+    },
+    {
+      "name": "gsap-utils",
+      "group": "움직임(애니메이션)",
+      "source": "greensock/gsap-skills",
+      "commit": "aed9cfd",
+      "license": "MIT"
+    },
+    {
+      "name": "using-superpowers",
+      "group": "개발",
+      "source": "obra/superpowers",
+      "commit": "22f0b46",
+      "license": "MIT"
+    },
+    {
+      "name": "brainstorming",
+      "group": "개발",
+      "source": "obra/superpowers",
+      "commit": "22f0b46",
+      "license": "MIT"
+    },
+    {
+      "name": "writing-plans",
+      "group": "개발",
+      "source": "obra/superpowers",
+      "commit": "22f0b46",
+      "license": "MIT"
+    },
+    {
+      "name": "executing-plans",
+      "group": "개발",
+      "source": "obra/superpowers",
+      "commit": "22f0b46",
+      "license": "MIT"
+    },
+    {
+      "name": "subagent-driven-development",
+      "group": "개발",
+      "source": "obra/superpowers",
+      "commit": "22f0b46",
+      "license": "MIT"
+    },
+    {
+      "name": "dispatching-parallel-agents",
+      "group": "개발",
+      "source": "obra/superpowers",
+      "commit": "22f0b46",
+      "license": "MIT"
+    },
+    {
+      "name": "test-driven-development",
+      "group": "개발",
+      "source": "obra/superpowers",
+      "commit": "22f0b46",
+      "license": "MIT"
+    },
+    {
+      "name": "systematic-debugging",
+      "group": "개발",
+      "source": "obra/superpowers",
+      "commit": "22f0b46",
+      "license": "MIT"
+    },
+    {
+      "name": "verification-before-completion",
+      "group": "개발",
+      "source": "obra/superpowers",
+      "commit": "22f0b46",
+      "license": "MIT"
+    },
+    {
+      "name": "requesting-code-review",
+      "group": "개발",
+      "source": "obra/superpowers",
+      "commit": "22f0b46",
+      "license": "MIT"
+    },
+    {
+      "name": "receiving-code-review",
+      "group": "개발",
+      "source": "obra/superpowers",
+      "commit": "22f0b46",
+      "license": "MIT"
+    },
+    {
+      "name": "using-git-worktrees",
+      "group": "개발",
+      "source": "obra/superpowers",
+      "commit": "22f0b46",
+      "license": "MIT"
+    },
+    {
+      "name": "finishing-a-development-branch",
+      "group": "개발",
+      "source": "obra/superpowers",
+      "commit": "22f0b46",
+      "license": "MIT"
+    },
+    {
+      "name": "writing-skills",
+      "group": "개발",
+      "source": "obra/superpowers",
+      "commit": "22f0b46",
+      "license": "MIT"
+    },
+    {
+      "name": "tdd",
+      "group": "개발",
+      "source": "mattpocock/skills",
+      "commit": "5863806",
+      "license": "MIT"
+    },
+    {
+      "name": "codebase-design",
+      "group": "개발",
+      "source": "mattpocock/skills",
+      "commit": "5863806",
+      "license": "MIT"
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "group": "개발",
+      "source": "mattpocock/skills",
+      "commit": "5863806",
+      "license": "MIT"
+    },
+    {
+      "name": "domain-modeling",
+      "group": "개발",
+      "source": "mattpocock/skills",
+      "commit": "5863806",
+      "license": "MIT"
+    },
+    {
+      "name": "grill-with-docs",
+      "group": "개발",
+      "source": "mattpocock/skills",
+      "commit": "5863806",
+      "license": "MIT"
+    },
+    {
+      "name": "karpathy-guidelines",
+      "group": "개발",
+      "source": "multica-ai/andrej-karpathy-skills",
+      "commit": "2c60614",
+      "license": "MIT (스킬 파일 표기)"
+    },
+    {
+      "name": "ai-team",
+      "group": "AI팀",
+      "source": "local",
+      "commit": null,
+      "license": "발표자 자작 (일반용 사본)"
+    }
+  ]
+}
