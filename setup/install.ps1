@@ -3,6 +3,7 @@
 #   -SkillsOnly : 프로그램은 건너뛰고 스킬만 설치
 #   -DryRun     : 아무것도 바꾸지 않고 할 일만 보여 줌
 #   -NoPause    : 시작 확인과 끝의 Enter 대기를 생략
+# 종료 코드: 0 = 모두 끝남, 10 = 일부 실패(화면에 안내함), 그 밖 = 스크립트가 제대로 시작하지 못함
 param([switch]$SkillsOnly, [switch]$DryRun, [switch]$NoPause)
 
 $ErrorActionPreference = 'Stop'
@@ -60,7 +61,7 @@ function Install-Programs($programs) {
             [void]$problems.Add("$($p.name) - 이 PC에 winget 이 없습니다. 직접 받기: $($p.url)")
             continue
         }
-        Say "  [설치] $($p.name) ... 몇 분 걸릴 수 있어요. 허용할지 묻는 창이 뜨면 [예]를 누르세요." 'White'
+        Say "  [설치] $($p.name) ... 몇 분 동안 화면이 멈춘 것처럼 보여도 창을 닫지 마세요. 허용할지 묻는 창이 뜨면 [예]를 누르세요." 'White'
         & $winget install --id $p.id -e --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity | Out-Host
         $code = $LASTEXITCODE
         if ($code -eq 0 -or (Test-Program $p $winget)) { Say "  [완료] $($p.name)" 'Green' }
@@ -117,6 +118,7 @@ function Install-Skills($skills) {
             else { Say "    [완료] $($s.name)" 'Green'; $count.new++ }
         } catch {
             $why = $_.Exception.Message
+            if ($_.Exception -is [IO.IOException]) { $why = "다른 프로그램이 파일을 쓰고 있습니다. Claude 앱을 완전히 끄고 다시 실행해 주세요. ($why)" }
             # 우리가 만들다 만 폴더만 치우고, 옮겨 둔 기존 스킬을 제자리로 돌린다.
             try {
                 if ($started -and (Test-Path -LiteralPath $dst)) { Remove-Item -LiteralPath $dst -Recurse -Force }
@@ -153,9 +155,9 @@ try {
     Say ''
     Say '=== 결과 ===' 'Cyan'
     Say "스킬: 새로 설치 $($c.new), 교체 $($c.replaced), 이미 있음 $($c.same), 실패 $($c.failed)"
-    if (Test-Path -LiteralPath $backupDir) { Say "기존 스킬 백업: $backupDir" }
+    if ((Test-Path -LiteralPath $backupDir) -and (Get-ChildItem -LiteralPath $backupDir -Force)) { Say "기존 스킬 백업: $backupDir" }
     if ($problems.Count) {
-        $exitCode = 1
+        $exitCode = 10
         Say ''
         Say '아래 항목은 끝나지 않았습니다. 해결한 뒤 설치하기.bat 을 다시 실행해도 됩니다.' 'Yellow'
         foreach ($x in $problems) { Say "  - $x" 'Yellow' }
@@ -164,7 +166,7 @@ try {
         Say '모두 끝났습니다. Claude 앱이 켜져 있으면 완전히 껐다가 다시 켜고, Code 탭에서 시작하세요.' 'Green'
     }
 } catch {
-    $exitCode = 1
+    $exitCode = 10
     Say "설치가 중단됐습니다: $($_.Exception.Message)" 'Red'
 } finally {
     if ($logging) { try { Stop-Transcript | Out-Null } catch {} ; Say "설치 기록: $logFile" 'DarkGray' }

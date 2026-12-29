@@ -29,8 +29,8 @@
     {
       "name": "eli5",
       "group": "처음 필수",
-      "source": "local",
-      "commit": null,
+      "source": "anthropics/claude-plugins-community (modified)",
+      "commit": "06ec7b6",
       "license": "MIT (원작 Thariq Shihipar, anthropics/claude-plugins-community 06ec7b6 를 한국어 부르는 말만 더해 수정)"
     },
     {

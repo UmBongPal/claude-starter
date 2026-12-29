@@ -2,7 +2,7 @@
 
 | 스킬 | 출처 | 커밋 | 라이선스 |
 |---|---|---|---|
-| eli5 | 강사 자작 | - | MIT (원작 Thariq Shihipar, anthropics/claude-plugins-community 06ec7b6 를 한국어 부르는 말만 더해 수정) |
+| eli5 | https://github.com/anthropics/claude-plugins-community (한국어 문구를 더한 수정본) | 06ec7b6 | MIT (원작 Thariq Shihipar, anthropics/claude-plugins-community 06ec7b6 를 한국어 부르는 말만 더해 수정) |
 | grill-me | https://github.com/mattpocock/skills | 5863806 | MIT |
 | grilling | https://github.com/mattpocock/skills | 5863806 | MIT |
 | handoff | https://github.com/mattpocock/skills | 5863806 | MIT |
