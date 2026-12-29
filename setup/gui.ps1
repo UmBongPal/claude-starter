@@ -100,7 +100,7 @@ try {
         $cb = New-Object Windows.Controls.CheckBox
         $lab = New-Text $label; $cb.Content = $lab; $cb.IsChecked = $true; $cb.VerticalContentAlignment = 'Top'; $cb.Margin = '0,0,10,0'
         [Windows.Automation.AutomationProperties]::SetName($cb, $label)
-        $cb.Add_Click({ Update-Selection })
+        $cb.Add_Checked({ Update-Selection }); $cb.Add_Unchecked({ Update-Selection })
         $d = New-Text $desc 13; $d.Foreground = $colors.mute
         $s = New-Text '' 13; $s.TextAlignment = 'Right'; $s.Margin = '12,0,0,0'; $s.Foreground = $colors.mute
         [Windows.Controls.Grid]::SetColumn($d, 1); [Windows.Controls.Grid]::SetColumn($s, 2)
