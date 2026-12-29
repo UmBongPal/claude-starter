@@ -107,7 +107,8 @@ function Install-Skills($skills) {
             }
             if ($exists) {
                 New-Item -ItemType Directory -Force -Path $backupDir | Out-Null
-                Move-Item -LiteralPath $dst -Destination $old
+                # 폴더째 이름만 바꾼다. 쓰는 중인 파일이 있으면 일부만 옮겨지지 않고 통째로 실패한다.
+                [IO.Directory]::Move($dst, $old)
                 $movedOld = $true
             }
             New-Item -ItemType Directory -Force -Path $skillDst | Out-Null
@@ -117,12 +118,13 @@ function Install-Skills($skills) {
             if ($movedOld) { Say "    [교체] $($s.name) (기존 것은 백업)" 'Green'; $count.replaced++ }
             else { Say "    [완료] $($s.name)" 'Green'; $count.new++ }
         } catch {
-            $why = $_.Exception.Message
-            if ($_.Exception -is [IO.IOException]) { $why = "다른 프로그램이 파일을 쓰고 있습니다. Claude 앱을 완전히 끄고 다시 실행해 주세요. ($why)" }
+            $err = $_.Exception.GetBaseException()
+            $why = $err.Message
+            if ($err -is [IO.IOException]) { $why = "다른 프로그램이 파일을 쓰고 있습니다. Claude 앱을 완전히 끄고 다시 실행해 주세요. ($why)" }
             # 우리가 만들다 만 폴더만 치우고, 옮겨 둔 기존 스킬을 제자리로 돌린다.
             try {
                 if ($started -and (Test-Path -LiteralPath $dst)) { Remove-Item -LiteralPath $dst -Recurse -Force }
-                if ($movedOld) { Move-Item -LiteralPath $old -Destination $dst }
+                if ($movedOld) { [IO.Directory]::Move($old, $dst) }
             } catch { $why += " / 되돌리기 실패, 기존 스킬 위치: $old" }
             Say "    [실패] $($s.name) : $why" 'Red'
             $count.failed++
